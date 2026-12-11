@@ -7680,7 +7680,7 @@ SpriteMorph.prototype.clearEffects = function () {
 
 // SpriteMorph talk bubble
 
-SpriteMorph.prototype.bubbleData = ((this.talkBubble() instanceof SpeechBubbleMorph) ? this.talkBubble().data : '');
+SpriteMorph.prototype.bubbleData = ((this.talkBubble instanceof SpeechBubbleMorph) ? this.talkBubble.data : '');
 
 SpriteMorph.prototype.stopTalking = function () {
     var bubble = this.talkBubble();
