@@ -621,6 +621,12 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             defaults: [localize('Hmm...')],
             code: 'think'
         },
+		reportBubbleText: {
+            type: 'reporter',
+            category: 'looks',
+            spec: 'bubble text',
+            code: 'bubble'
+        },
         changeEffect: {
             type: 'command',
             category: 'looks',
@@ -994,6 +1000,14 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             spec: 'pen %pen',
             defaults: [['hue']],
             code: 'pen'
+        },
+		getBackgroundAttribute: {
+            type: 'reporter',
+            reports: 'number',
+            category: 'pen',
+            spec: 'background %pen',
+            defaults: [['hue']],
+            code: 'background'
         },
         setBackgroundColor: {
             only: StageMorph,
@@ -2022,6 +2036,12 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             category: 'operators',
             spec: 'JavaScript function ( %mult%s ) { %code }',
             code: 'js'
+        },
+		enableJS: {
+            type: 'predicate',
+            category: 'operators',
+            spec: 'JavaScript enabled?',
+            code: 'jsenabled'
         },
         reportTypeOf: { // only in dev mode for debugging
             dev: true,
@@ -3926,6 +3946,7 @@ SpriteMorph.prototype.blockTemplates = function (
         blocks.push(block('bubble'));
         blocks.push(block('doThinkFor'));
         blocks.push(block('doThink'));
+		blocks.push(block('reportBubbleText'));
         blocks.push('-');
         blocks.push(block('reportGetImageAttribute'));
         blocks.push(block('reportNewCostumeStretched'));
@@ -4206,6 +4227,7 @@ SpriteMorph.prototype.blockTemplates = function (
         if (Process.prototype.enableJS) {
             blocks.push('-');
             blocks.push(block('reportJSFunction'));
+			blocks.push(block('enableJS'));
             if (Process.prototype.enableCompiling) {
                 blocks.push(block('reportCompiled'));
             }
@@ -11804,6 +11826,7 @@ StageMorph.prototype.blockTemplates = function (
         blocks.push('-');
         blocks.push(block('doSayFor'));
         blocks.push(block('bubble'));
+		blocks.push(block('reportBubbleText'));
         blocks.push('-');
         blocks.push(block('reportGetImageAttribute'));
         blocks.push(block('reportNewCostumeStretched'));
@@ -11878,6 +11901,7 @@ StageMorph.prototype.blockTemplates = function (
         blocks.push(block('setBackgroundColor'));
         blocks.push(block('changeBackgroundColorDimension'));
         blocks.push(block('setBackgroundColorDimension'));
+		blocks.push(block('getBackgroundAttribute'));
         blocks.push('-');
         blocks.push(block('write'));
         blocks.push('-');
@@ -12058,6 +12082,7 @@ StageMorph.prototype.blockTemplates = function (
         if (Process.prototype.enableJS) { // (Process.prototype.enableJS) {
             blocks.push('-');
             blocks.push(block('reportJSFunction'));
+			blocks.push(block('enableJS'));
             if (Process.prototype.enableCompiling) {
                 blocks.push(block('reportCompiled'));
             }
