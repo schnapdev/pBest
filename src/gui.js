@@ -91,7 +91,7 @@ modules.gui = '2026-December-11';
 
 // Declarations
 
-var SnapVersion = '12.4.5';
+var SnapVersion = '1.0.0';
 
 var IDE_Morph;
 var ProjectDialogMorph;
@@ -1666,7 +1666,7 @@ IDE_Morph.prototype.createControlBar = function () {
                 ' (' + myself.scene.name + ')' : '';
         name = (myself.getProjectName() || localize('untitled'));
         if (!myself.config.preserveTitle) {
-            document.title = "Snap! " +
+            document.title = "pBest! " +
                 (myself.getProjectName() ? name : SnapVersion);
         }
         txt = new StringMorph(
@@ -3268,7 +3268,7 @@ IDE_Morph.prototype.droppedImage = function (aCanvas, name, embeddedData, src) {
             'Unable to import this image',
             'The picture you wish to import has been\n' +
                 'tainted by a restrictive cross-origin policy\n' +
-                'making it unusable for costumes in Snap!. \n\n' +
+                'making it unusable for costumes in pBest. \n\n' +
                 'Try downloading this picture first to your\n' +
                 'computer, and import it from there.'
         );
