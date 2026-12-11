@@ -1660,6 +1660,10 @@ Process.prototype.reportJSFunction = function (parmNames, body) {
     );
 };
 
+Process.prototype.reportJSEnabled = function () {
+    return this.enableJS;
+};
+
 Process.prototype.doRun = function (context, args) {
     return this.evaluate(context, args, true);
 };
