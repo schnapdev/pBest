@@ -2037,7 +2037,7 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             spec: 'JavaScript function ( %mult%s ) { %code }',
             code: 'js'
         },
-		enableJS: {
+		reportJSEnabled: {
             type: 'predicate',
             category: 'operators',
             spec: 'JavaScript enabled?',
@@ -4227,7 +4227,7 @@ SpriteMorph.prototype.blockTemplates = function (
         if (Process.prototype.enableJS) {
             blocks.push('-');
             blocks.push(block('reportJSFunction'));
-			blocks.push(block('enableJS'));
+			blocks.push(block('reportJSEnabled'));
             if (Process.prototype.enableCompiling) {
                 blocks.push(block('reportCompiled'));
             }
@@ -7680,6 +7680,8 @@ SpriteMorph.prototype.clearEffects = function () {
 
 // SpriteMorph talk bubble
 
+SpriteMorph.prototype.bubbleData = (this.bubbleData == undefined) ? "" : (this.bubbleData == null) ? "" : this.bubbleData
+
 SpriteMorph.prototype.stopTalking = function () {
     var bubble = this.talkBubble();
     if (bubble) {bubble.destroy(); }
@@ -7692,6 +7694,7 @@ SpriteMorph.prototype.doThink = function (data) {
 SpriteMorph.prototype.bubble = function (data, isThought, isQuestion) {
     var bubble,
         stage = this.parentThatIsA(StageMorph);
+	this.bubbleData = data;
 
     this.stopTalking();
     if (data === '' || isNil(data)) {return; }
@@ -12082,7 +12085,7 @@ StageMorph.prototype.blockTemplates = function (
         if (Process.prototype.enableJS) { // (Process.prototype.enableJS) {
             blocks.push('-');
             blocks.push(block('reportJSFunction'));
-			blocks.push(block('enableJS'));
+			blocks.push(block('reportJSEnabled'));
             if (Process.prototype.enableCompiling) {
                 blocks.push(block('reportCompiled'));
             }
