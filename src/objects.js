@@ -12751,6 +12751,26 @@ StageMorph.prototype.setBackgroundColor = StageMorph.prototype.setColor;
 StageMorph.prototype.getPenAttribute
     = SpriteMorph.prototype.getPenAttribute;
 
+StageMorph.prototype.getBackgroundAttribute = function (attrib) {
+    var name = attrib instanceof Array ? attrib[0] : attrib.toString(),
+        options = ['hue', 'saturation', 'brightness', 'transparency'];
+    if (name === 'size') {
+        return this.size || 0;
+    }
+    if (name === 'color') {
+        return this.color.copy();
+    }
+    if (name === 'r-g-b-a') {
+        return new List([
+            this.color.r,
+            this.color.g,
+            this.color.b,
+            Math.round(this.color.a * 255)
+        ]);
+    }
+    return this.getColorDimension(options.indexOf(name));
+};
+
 // StageMorph printing on another sprite:
 
 StageMorph.prototype.blitOn = SpriteMorph.prototype.blitOn;
