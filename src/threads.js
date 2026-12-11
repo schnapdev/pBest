@@ -663,6 +663,7 @@ function Process(topBlock, receiver, onComplete, yieldFirst) {
     this.homeContext = new Context(null, null, null, receiver);
     this.lastYield = Date.now();
     this.version = this.lastYield;
+	this.bubbleData = "";
     this.isFirstStep = true;
     this.isAtomic = false;
     this.prompter = null;
@@ -4293,6 +4294,7 @@ Process.prototype.doGlide = function (secs, endX, endY) {
 // Process SAY and THINK primitives
 
 Process.prototype.bubble = function (data) {
+	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4300,6 +4302,7 @@ Process.prototype.bubble = function (data) {
 };
 
 Process.prototype.doThink = function (data) {
+	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4307,6 +4310,7 @@ Process.prototype.doThink = function (data) {
 };
 
 Process.prototype.doSayFor = function (data, secs) {
+	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4315,6 +4319,7 @@ Process.prototype.doSayFor = function (data, secs) {
         this.blockReceiver().bubble(data);
     }
     if ((Date.now() - this.context.startTime) >= (secs * 1000)) {
+		this.bubbleData = "";
         this.blockReceiver().stopTalking();
         return null;
     }
@@ -4323,6 +4328,7 @@ Process.prototype.doSayFor = function (data, secs) {
 };
 
 Process.prototype.doThinkFor = function (data, secs) {
+	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4331,12 +4337,17 @@ Process.prototype.doThinkFor = function (data, secs) {
         this.blockReceiver().doThink(data);
     }
     if ((Date.now() - this.context.startTime) >= (secs * 1000)) {
+		this.bubbleData = "";
         this.blockReceiver().stopTalking();
         return null;
     }
     this.pushContext('doYield');
     this.pushContext();
 };
+
+Process.prototype.reportBubbleText = function () {
+	return this.bubbleData;
+}
 
 Process.prototype.dynamicViewFor = function (data) {
     // private - compute the dynamic view for an ADT
