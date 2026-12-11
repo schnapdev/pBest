@@ -647,6 +647,7 @@ Process.prototype.enableSingleStepping = false;
 Process.prototype.enableCompiling = false; // experimental
 Process.prototype.flashTime = 0;
 Process.prototype.enableJS = false;
+Process.prototype.bubbleData = "";
 
 function Process(topBlock, receiver, onComplete, yieldFirst) {
     this.topBlock = topBlock || null;
@@ -663,7 +664,6 @@ function Process(topBlock, receiver, onComplete, yieldFirst) {
     this.homeContext = new Context(null, null, null, receiver);
     this.lastYield = Date.now();
     this.version = this.lastYield;
-	this.bubbleData = "";
     this.isFirstStep = true;
     this.isAtomic = false;
     this.prompter = null;
