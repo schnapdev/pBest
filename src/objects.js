@@ -223,7 +223,7 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             code: 'zip',
             src: `(
 				(prim t reportHyperZip fun a a-rank b b-rank)
-                (ifElse (> (data [rank] (get a)) (get a-rank))
+                ifElse (> (data [rank] (get a)) (get a-rank))
                     (ifElse (> (data [rank] (get b)) (get b-rank))
                         (report (map (ring
                             (zip (get fun)
@@ -241,7 +241,7 @@ SpriteMorph.prototype.primitiveBlocks = function () {
                                 (get a) (get a-rank) nil (get b-rank)))
                             (get b)))
                         (report (call (get fun) (get a) (get b))))
-                fun a a-rank b b-rank))`
+                fun a a-rank b b-rank)`
         },
 
         // Motion
