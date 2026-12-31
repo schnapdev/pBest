@@ -4350,7 +4350,7 @@ Process.prototype.doThinkFor = function (data, secs) {
 };
 
 Process.prototype.reportBubbleText = function () {
-	return SpriteMorph.prototype.bubbleData;
+	return this.blockReceiver().bubbleData;
 }
 
 Process.prototype.dynamicViewFor = function (data) {
