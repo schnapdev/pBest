@@ -222,7 +222,7 @@ SpriteMorph.prototype.primitiveBlocks = function () {
                 'zip %repRing inputs: %br %s leaf-rank %n %br %s leaf-rank %n',
             code: 'zip',
             src: `(
-				(prim t reportHyperZip fun a a-rank b b-rank)
+				(prim f reportHyperZip fun a a-rank b b-rank)
                 ifElse (> (data [rank] (get a)) (get a-rank))
                     (ifElse (> (data [rank] (get b)) (get b-rank))
                         (report (map (ring
