@@ -647,7 +647,6 @@ Process.prototype.enableSingleStepping = false;
 Process.prototype.enableCompiling = false; // experimental
 Process.prototype.flashTime = 0;
 Process.prototype.enableJS = false;
-Process.prototype.bubbleData = "";
 
 function Process(topBlock, receiver, onComplete, yieldFirst) {
     this.topBlock = topBlock || null;
@@ -4298,7 +4297,6 @@ Process.prototype.doGlide = function (secs, endX, endY) {
 // Process SAY and THINK primitives
 
 Process.prototype.bubble = function (data) {
-	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4306,7 +4304,6 @@ Process.prototype.bubble = function (data) {
 };
 
 Process.prototype.doThink = function (data) {
-	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4314,7 +4311,6 @@ Process.prototype.doThink = function (data) {
 };
 
 Process.prototype.doSayFor = function (data, secs) {
-	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4323,7 +4319,6 @@ Process.prototype.doSayFor = function (data, secs) {
         this.blockReceiver().bubble(data);
     }
     if ((Date.now() - this.context.startTime) >= (secs * 1000)) {
-		this.bubbleData = "";
         this.blockReceiver().stopTalking();
         return null;
     }
@@ -4332,7 +4327,6 @@ Process.prototype.doSayFor = function (data, secs) {
 };
 
 Process.prototype.doThinkFor = function (data, secs) {
-	this.bubbleData = data;
     if (data.isADT?.()) {
         return this.dynamicViewFor(data);
     }
@@ -4341,7 +4335,6 @@ Process.prototype.doThinkFor = function (data, secs) {
         this.blockReceiver().doThink(data);
     }
     if ((Date.now() - this.context.startTime) >= (secs * 1000)) {
-		this.bubbleData = "";
         this.blockReceiver().stopTalking();
         return null;
     }
