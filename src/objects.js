@@ -7694,7 +7694,6 @@ SpriteMorph.prototype.doThink = function (data) {
 SpriteMorph.prototype.bubble = function (data, isThought, isQuestion) {
     var bubble,
         stage = this.parentThatIsA(StageMorph);
-	this.bubbleData = data;
 
     this.stopTalking();
     if (data === '' || isNil(data)) {return; }
