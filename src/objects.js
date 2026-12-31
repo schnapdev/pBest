@@ -213,16 +213,16 @@ SpriteMorph.prototype.bubbleMaxTextWidth = 130;
 
 SpriteMorph.prototype.primitiveBlocks = function () {
     return {
-        // Bootstrapping helpers
+        // Hyper zip operator
         reportHyperZip: {
-            dev: true,
             type: 'reporter',
             reports: 'list',
             category: 'control',
             spec:
                 'zip %repRing inputs: %br %s leaf-rank %n %br %s leaf-rank %n',
             code: 'zip',
-            src: `(
+            src: `(prim t reportHyperZip fun a a-rank b b-rank)
+				(
                 ifElse (> (data [rank] (get a)) (get a-rank))
                     (ifElse (> (data [rank] (get b)) (get b-rank))
                         (report (map (ring
@@ -621,12 +621,12 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             defaults: [localize('Hmm...')],
             code: 'think'
         },
-		reportBubbleText: {
+		/* reportBubbleText: { doesn't work
             type: 'reporter',
             category: 'looks',
             spec: 'bubble text',
             code: 'bubble'
-        },
+        }, */
         changeEffect: {
             type: 'command',
             category: 'looks',
@@ -3946,7 +3946,6 @@ SpriteMorph.prototype.blockTemplates = function (
         blocks.push(block('bubble'));
         blocks.push(block('doThinkFor'));
         blocks.push(block('doThink'));
-		blocks.push(block('reportBubbleText'));
         blocks.push('-');
         blocks.push(block('reportGetImageAttribute'));
         blocks.push(block('reportNewCostumeStretched'));
@@ -4064,7 +4063,9 @@ SpriteMorph.prototype.blockTemplates = function (
         blocks.push(block('doBroadcast'));
         blocks.push(block('doBroadcastAndWait'));
         blocks.push(block('reportPoll'));
-        blocks.push('-');
+		blocks.push(watcherToggle('getLastMessage'));
+        blocks.push(block('getLastMessage'));
+		blocks.push('-');
         blocks.push(block('doWarp'));
         blocks.push('-');
         blocks.push(block('doWait'));
@@ -4087,6 +4088,7 @@ SpriteMorph.prototype.blockTemplates = function (
         blocks.push(block('fork'));
         blocks.push(block('evaluate'));
         blocks.push(block('reportPipe'));
+		blocks.push(block('reportHyperZip'));
         blocks.push('-');
         blocks.push(block('doTellTo'));
         blocks.push(block('reportAskFor'));
@@ -4118,10 +4120,6 @@ SpriteMorph.prototype.blockTemplates = function (
         if (devMode) {
             blocks.push('-');
             blocks.push(this.devModeText());
-            blocks.push('-');
-            blocks.push(watcherToggle('getLastMessage'));
-            blocks.push(block('getLastMessage'));
-            blocks.push(block('reportHyperZip'));
         // deprecated - superseded by reportEnviornment - retained for legacy
             blocks.push('-');
             blocks.push(block('doCallCC'));
@@ -11927,7 +11925,9 @@ StageMorph.prototype.blockTemplates = function (
         blocks.push(block('doBroadcast'));
         blocks.push(block('doBroadcastAndWait'));
         blocks.push(block('reportPoll'));
-        blocks.push('-');
+		blocks.push(watcherToggle('getLastMessage'));
+        blocks.push(block('getLastMessage'));
+		blocks.push('-');
         blocks.push(block('doWarp'));
         blocks.push('-');
         blocks.push(block('doWait'));
@@ -11950,12 +11950,15 @@ StageMorph.prototype.blockTemplates = function (
         blocks.push(block('fork'));
         blocks.push(block('evaluate'));
         blocks.push(block('reportPipe'));
+		blocks.push(block('reportHyperZip'));
         blocks.push('-');
         blocks.push(block('doTellTo'));
         blocks.push(block('reportAskFor'));
         blocks.push('-');
+        blocks.push(block('receiveOnClone'));
         blocks.push(block('createClone'));
         blocks.push(block('newClone'));
+        blocks.push(block('removeClone'));
         blocks.push('-');
         blocks.push(block('doPauseAll'));
         blocks.push(block('doSwitchToScene'));
@@ -11976,13 +11979,9 @@ StageMorph.prototype.blockTemplates = function (
         blocks.push(block('doChangeProcess'));
 
         // for debugging: ///////////////
-        if (this.world()?.isDevMode) {
+        if (devMode) {
             blocks.push('-');
             blocks.push(this.devModeText());
-            blocks.push('-');
-            blocks.push(watcherToggle('getLastMessage'));
-            blocks.push(block('getLastMessage'));
-            blocks.push(block('reportHyperZip'));
         // deprecated - superseded by reportEnviornment - retained for legacy
             blocks.push('-');
             blocks.push(block('doCallCC'));
